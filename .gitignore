@@ -1,0 +1,12 @@
+# Derleme çıktıları
+out/
+*.apk
+.DS_Store
+
+# İmza anahtarı ve şifreleri: ASLA paylaşmayın
+*.keystore
+*.jks
+keystore.properties
+
+# Uygulama ekran görüntüleri (kişisel ve telifli içerik barındırabilir)
+previews/
