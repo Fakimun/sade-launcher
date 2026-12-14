@@ -19,6 +19,7 @@ Android TV kutuları için hafif, reklamsız ana ekran. Yaklaşık 45 KB'tır; h
 - **Tüm uygulamalar:** OK ile açılır, uzun basınca doka eklenir veya doktan çıkarılır.
 - **Kendi arka planınız:** cihazdaki veya USB bellekteki bir fotoğrafı seçebilirsiniz.
 - **Boşta saat:** bir dakika dokunulmazsa arayüz söner, büyük saat kalır. Herhangi bir tuş geri getirir.
+- **Türkçe ve İngilizce:** cihazın dili Türkçeyse Türkçe, değilse İngilizce açılır.
 - **Zayıf cihazlarda hafif mod:** belleği az olan kutularda sürekli animasyonlar kendiliğinden kapanır.
 
 ### Kurulum
@@ -52,7 +53,6 @@ Yalnızca depolama okuma izni ister; o da siz **Arka plan**'ı açtığınızda.
 
 ### Bilinen sınırlar
 
-- Arayüz şimdilik yalnızca Türkçedir.
 - Uygulama açıklamaları yalnızca birkaç yaygın uygulama için yazılıdır.
 
 ### Derleme
@@ -77,6 +77,7 @@ A light, ad-free home screen for Android TV boxes. About 45 KB, with no third-pa
 - **All apps:** OK opens an app; a long press adds it to or removes it from the dock.
 - **Your own background:** pick a photo from the device or a USB drive.
 - **Idle clock:** after a minute without input the interface fades and a large clock stays. Any key brings it back.
+- **English and Turkish:** Turkish on devices set to Turkish, English everywhere else.
 - **Light mode on weak devices:** continuous animations turn off automatically on low-memory boxes.
 
 ### Install
@@ -91,11 +92,10 @@ Requires Android 5.0+. Tested on Hiremco Matador Pro (Android 11).
 
 ### Permissions
 
-Sade only asks to read storage, and only when you open **Arka plan** (Background). It does not connect to the internet or collect data.
+Sade only asks to read storage, and only when you open **Background**. It does not connect to the internet or collect data.
 
 ### Known limits
 
-- The interface is Turkish only for now.
 - Descriptions exist for a handful of common apps only.
 
 ### Build

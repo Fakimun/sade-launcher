@@ -1,5 +1,7 @@
 package tr.sade.launcher;
 
+import static tr.sade.launcher.Lang.L;
+
 import android.Manifest;
 import android.animation.ObjectAnimator;
 import android.animation.PropertyValuesHolder;
@@ -85,22 +87,21 @@ public class MainActivity extends Activity {
     static final Set<String> CINEMA = new HashSet<>(Arrays.asList(
             "org.smarttube.stable", "com.google.android.youtube.tv", "com.apple.atve.androidtv.appletv",
             "com.disney.disneyplus", "com.amazon.amazonvideo.livingroom"));
-    static final Map<String, String> DESC = new HashMap<>();
+    static final Map<String, String[]> DESC = new HashMap<>();
     static {
-        DESC.put("org.smarttube.stable", "Reklamsız YouTube deneyimi. SponsorBlock ve 4K desteğiyle.");
-        DESC.put("com.google.android.youtube.tv", "Videolar, müzik, canlı yayınlar ve abonelikleriniz.");
-        DESC.put("com.apple.atve.androidtv.appletv", "Apple TV+ dizi ve filmleri, kanallar ve kiralık içerikler.");
-        DESC.put("com.disney.disneyplus", "Disney, Pixar, Marvel, Star Wars ve National Geographic.");
-        DESC.put("com.amazon.amazonvideo.livingroom", "Prime Video orijinal dizileri ve filmleri.");
-        DESC.put("com.instantbits.cast.receiver", "Telefonunuzdan TV'ye video ve medya yayını alın.");
-        DESC.put("org.localsend.localsend_app", "Yerel ağda cihazlar arasında hızlı dosya paylaşımı.");
-        DESC.put("com.android.vending", "Uygulama ve oyunları keşfedin, indirin ve güncelleyin.");
-        DESC.put("com.droidlogic.FileBrower", "Dahili hafıza ve USB bellekteki dosyalarınız.");
-        DESC.put("com.define.retro", "Klasik konsol oyunları için retro oyun merkezi.");
-        DESC.put("org.videolan.vlc", "Her formatı oynatan açık kaynak medya oynatıcı.");
-        DESC.put("com.android.tv.settings", "Ağ, ekran, ses ve cihaz ayarları.");
+        DESC.put("org.smarttube.stable", new String[]{"Reklamsız YouTube deneyimi. SponsorBlock ve 4K desteğiyle.", "Ad-free YouTube with SponsorBlock and 4K support."});
+        DESC.put("com.google.android.youtube.tv", new String[]{"Videolar, müzik, canlı yayınlar ve abonelikleriniz.", "Videos, music, live streams and your subscriptions."});
+        DESC.put("com.apple.atve.androidtv.appletv", new String[]{"Apple TV+ dizi ve filmleri, kanallar ve kiralık içerikler.", "Apple TV+ shows and movies, channels and rentals."});
+        DESC.put("com.disney.disneyplus", new String[]{"Disney, Pixar, Marvel, Star Wars ve National Geographic.", "Disney, Pixar, Marvel, Star Wars and National Geographic."});
+        DESC.put("com.amazon.amazonvideo.livingroom", new String[]{"Prime Video orijinal dizileri ve filmleri.", "Prime Video original series and movies."});
+        DESC.put("com.instantbits.cast.receiver", new String[]{"Telefonunuzdan TV'ye video ve medya yayını alın.", "Receive video and media from your phone on the TV."});
+        DESC.put("org.localsend.localsend_app", new String[]{"Yerel ağda cihazlar arasında hızlı dosya paylaşımı.", "Fast file sharing between devices on your local network."});
+        DESC.put("com.android.vending", new String[]{"Uygulama ve oyunları keşfedin, indirin ve güncelleyin.", "Discover, download and update apps and games."});
+        DESC.put("com.droidlogic.FileBrower", new String[]{"Dahili hafıza ve USB bellekteki dosyalarınız.", "Your files on internal storage and USB drives."});
+        DESC.put("com.define.retro", new String[]{"Klasik konsol oyunları için retro oyun merkezi.", "A retro hub for classic console games."});
+        DESC.put("org.videolan.vlc", new String[]{"Her formatı oynatan açık kaynak medya oynatıcı.", "An open-source media player that plays every format."});
+        DESC.put("com.android.tv.settings", new String[]{"Ağ, ekran, ses ve cihaz ayarları.", "Network, display, sound and device settings."});
     }
-    static final Locale TR = new Locale("tr", "TR");
     static final String ALL = "#all";
     static final long IDLE_MS = 60_000;
 
@@ -437,9 +438,9 @@ public class MainActivity extends Activity {
         pills = new LinearLayout(this);
         pills.setGravity(Gravity.CENTER);
         pills.setClipChildren(false);
-        pillAll = pill("Tüm uygulamalar", new Gfx.Icon(Gfx.Icon.GRID, 0xFFFFFFFF));
-        pillBg = pill("Arka plan", null);
-        pillSettings = pill("Ayarlar", null);
+        pillAll = pill(L("Tüm uygulamalar", "All apps"), new Gfx.Icon(Gfx.Icon.GRID, 0xFFFFFFFF));
+        pillBg = pill(L("Arka plan", "Background"), null);
+        pillSettings = pill(L("Ayarlar", "Settings"), null);
         pills.addView(pillAll);
         pills.addView(pillBg);
         pills.addView(pillSettings);
@@ -482,7 +483,7 @@ public class MainActivity extends Activity {
         panelDesc.setMaxLines(4);
         panelDesc.setPadding(0, dp(8), 0, 0);
         TextView hint = text(12, 0x8CFFFFFF, "sans-serif");
-        hint.setText("OK ile aç\nUzun bas: seçenekler");
+        hint.setText(L("OK ile aç\nUzun bas: seçenekler", "OK: open\nHold OK: options"));
         hint.setSingleLine(false);
         hint.setMaxLines(2);
         hint.setPadding(0, dp(18), 0, 0);
@@ -523,8 +524,8 @@ public class MainActivity extends Activity {
         LinearLayout btns = new LinearLayout(this);
         btns.setClipChildren(false);
         btns.setPadding(dp(12), dp(18), dp(12), dp(6));
-        heroOpen = button("Aç", new Gfx.Icon(Gfx.Icon.PLAY, 0xFF111111), true);
-        heroSearch = button("Ara", new Gfx.Icon(Gfx.Icon.SEARCH, 0xFFFFFFFF), false);
+        heroOpen = button(L("Aç", "Open"), new Gfx.Icon(Gfx.Icon.PLAY, 0xFF111111), true);
+        heroSearch = button(L("Ara", "Search"), new Gfx.Icon(Gfx.Icon.SEARCH, 0xFFFFFFFF), false);
         btns.addView(heroOpen);
         btns.addView(heroSearch);
         LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(-2, -2);
@@ -594,7 +595,7 @@ public class MainActivity extends Activity {
         if (!prefs.getBoolean("favsCustom", false) && drawer.size() < 6) {
             // Bu cihazda varsayılan favorilerin çoğu yok: dok'u yüklü TV uygulamalarıyla doldur
             List<App> rest = new ArrayList<>(apps.values());
-            final Collator c = Collator.getInstance(TR);
+            final Collator c = Collator.getInstance(Lang.locale());
             Collections.sort(rest, (x, y) -> c.compare(x.label, y.label));
             for (App a : rest) {
                 if (drawer.size() >= 8) break;
@@ -655,7 +656,7 @@ public class MainActivity extends Activity {
         currentKey = key;
         final int seq = ++selectSeq;
         App a = apps.get(key);
-        dockLabel.setText(ALL.equals(key) ? "Tüm uygulamalar" : (a != null ? a.label : ""));
+        dockLabel.setText(ALL.equals(key) ? L("Tüm uygulamalar", "All apps") : (a != null ? a.label : ""));
 
         if (!previewsOn()) {
             // kullanıcı fotoğrafı: önizlemeler kapalı, yalnızca fotoğraf + büyük saat
@@ -738,7 +739,7 @@ public class MainActivity extends Activity {
     void fillPanel(String key, Bitmap shotBmp) {
         App a = apps.get(key);
         if (a == null) return;
-        panelMeta.setText((favs().contains(key) ? "FAVORİ" : "UYGULAMA")
+        panelMeta.setText((favs().contains(key) ? L("FAVORİ", "FAVORITE") : L("UYGULAMA", "APP"))
                 + (a.version != null ? "  ·  " + a.version : ""));
         panelTitle.setText(a.label);
         panelDesc.setText(desc(a));
@@ -762,7 +763,7 @@ public class MainActivity extends Activity {
     void fillHero(String key) {
         App a = apps.get(key);
         if (a == null) return;
-        heroOver.setText(a.label.toUpperCase(TR) + "  ·  SİNEMA");
+        heroOver.setText(a.label.toUpperCase(Lang.locale()) + L("  ·  SİNEMA", "  ·  CINEMA"));
         heroTitle.setText(a.label);
         heroDesc.setText(desc(a));
     }
@@ -785,8 +786,8 @@ public class MainActivity extends Activity {
     }
 
     String desc(App a) {
-        String d = DESC.get(a.pkg);
-        return d != null ? d : "Uygulamayı açmak için OK tuşuna basın.";
+        String[] d = DESC.get(a.pkg);
+        return d != null ? L(d[0], d[1]) : L("Uygulamayı açmak için OK tuşuna basın.", "Press OK to open the app.");
     }
 
     // ================================================================== ortam (boşta) ekranı
@@ -832,7 +833,7 @@ public class MainActivity extends Activity {
         if (i == null) i = pm.getLaunchIntentForPackage(a.pkg);
         if (i == null) i = new Intent(Intent.ACTION_MAIN).setComponent(a.comp);
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        try { startActivity(i); } catch (Exception e) { toast(a.label + " açılamadı"); }
+        try { startActivity(i); } catch (Exception e) { toast(a.label + L(" açılamadı", " could not be opened")); }
     }
 
     void searchIn(String key) {
@@ -841,7 +842,7 @@ public class MainActivity extends Activity {
                     .putExtra(android.app.SearchManager.QUERY, "")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         } catch (Exception e) {
-            toast("Bu uygulama doğrudan aramayı desteklemiyor, uygulama açılıyor");
+            toast(L("Bu uygulama doğrudan aramayı desteklemiyor, uygulama açılıyor", "This app doesn't support direct search, opening the app"));
             open(key);
         }
     }
@@ -850,12 +851,12 @@ public class MainActivity extends Activity {
         try {
             startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + key))
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-        } catch (Exception e) { toast("Uygulama bilgisi açılamadı"); }
+        } catch (Exception e) { toast(L("Uygulama bilgisi açılamadı", "Could not open app info")); }
     }
 
     void settings(String action) {
         try { startActivity(new Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
-        catch (Exception e) { toast("Ayarlar açılamadı"); }
+        catch (Exception e) { toast(L("Ayarlar açılamadı", "Could not open Settings")); }
     }
 
     // ================================================================== katman pencereler
@@ -940,9 +941,9 @@ public class MainActivity extends Activity {
     }
 
     void showAllApps() {
-        FrameLayout o = openOverlay("Tüm uygulamalar", "OK: aç   ·   Uzun bas: doka ekle / çıkar");
+        FrameLayout o = openOverlay(L("Tüm uygulamalar", "All apps"), L("OK: aç   ·   Uzun bas: doka ekle / çıkar", "OK: open   ·   Hold OK: add to / remove from dock"));
         List<App> all = new ArrayList<>(apps.values());
-        final Collator c = Collator.getInstance(TR);
+        final Collator c = Collator.getInstance(Lang.locale());
         Collections.sort(all, (x, y) -> c.compare(x.label, y.label));
         final List<View> tiles = new ArrayList<>();
         final List<String> f = favs();
@@ -959,7 +960,7 @@ public class MainActivity extends Activity {
             t.addView(l, new LinearLayout.LayoutParams(-1, -2));
             if (f.contains(a.pkg)) {
                 TextView star = text(10, 0xFF111111, "sans-serif-medium");
-                star.setText("DOKTA");
+                star.setText(L("DOKTA", "IN DOCK"));
                 star.setBackground(round(0xE6FFFFFF, 8));
                 star.setPadding(dp(6), dp(1), dp(6), dp(1));
                 LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-2, -2);
@@ -969,8 +970,8 @@ public class MainActivity extends Activity {
             t.setOnClickListener(v -> { closeOverlay(); open(a.pkg); });
             t.setOnLongClickListener(v -> {
                 List<String> fs = favs();
-                if (fs.contains(a.pkg)) { fs.remove(a.pkg); toast(a.label + " doktan çıkarıldı"); }
-                else { fs.add(a.pkg); toast(a.label + " doka eklendi"); }
+                if (fs.contains(a.pkg)) { fs.remove(a.pkg); toast(a.label + L(" doktan çıkarıldı", " removed from the dock")); }
+                else { fs.add(a.pkg); toast(a.label + L(" doka eklendi", " added to the dock")); }
                 saveFavsByUser(fs);
                 rebuildDock(currentKey);
                 showAllApps();
@@ -986,14 +987,14 @@ public class MainActivity extends Activity {
         if (ALL.equals(key)) return;
         final App a = apps.get(key);
         if (a == null) return;
-        FrameLayout o = openOverlay(a.label, "Dok seçenekleri");
+        FrameLayout o = openOverlay(a.label, L("Dok seçenekleri", "Dock options"));
         LinearLayout list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
         GradientDrawable g = round(0xB3161A22, 22);
         g.setStroke(Math.max(1, dp(1)), 0x2EFFFFFF);
         list.setBackground(g);
         list.setPadding(dp(10), dp(10), dp(10), dp(10));
-        String[] labels = {"Aç", "Sola taşı", "Sağa taşı", "Doktan çıkar", "Uygulama bilgisi", "Vazgeç"};
+        String[] labels = {L("Aç", "Open"), L("Sola taşı", "Move left"), L("Sağa taşı", "Move right"), L("Doktan çıkar", "Remove from dock"), L("Uygulama bilgisi", "App info"), L("Vazgeç", "Cancel")};
         View first = null;
         for (int i = 0; i < labels.length; i++) {
             final int idx = i;
@@ -1014,7 +1015,7 @@ public class MainActivity extends Activity {
                     case 0: closeOverlay(); open(key); return;
                     case 1: if (p > 0) { Collections.swap(f, p, p - 1); saveFavsByUser(f); } break;
                     case 2: if (p >= 0 && p < f.size() - 1) { Collections.swap(f, p, p + 1); saveFavsByUser(f); } break;
-                    case 3: f.remove(key); saveFavsByUser(f); toast(a.label + " doktan çıkarıldı"); break;
+                    case 3: f.remove(key); saveFavsByUser(f); toast(a.label + L(" doktan çıkarıldı", " removed from the dock")); break;
                     case 4: closeOverlay(); appDetails(key); return;
                     default: break;
                 }
@@ -1037,16 +1038,16 @@ public class MainActivity extends Activity {
             requestPermissions(new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, 7);
             return;
         }
-        final FrameLayout o = openOverlay("Arka plan",
-                "Kendi fotoğrafınızı seçince uygulama önizlemeleri kapanır. Fotoğrafları LocalSend ile gönderin ya da USB belleğin ana dizinine koyun.");
+        final FrameLayout o = openOverlay(L("Arka plan", "Background"),
+                L("Kendi fotoğrafınızı seçince uygulama önizlemeleri kapanır. Fotoğrafları LocalSend ile gönderin ya da USB belleğin ana dizinine koyun.", "Choosing your own photo turns off app previews. Send photos with LocalSend or put them in the top folder of a USB drive."));
         final List<View> tiles = new ArrayList<>();
         LinearLayout def = glassTile();
         def.setGravity(Gravity.CENTER);
         TextView dt = text(15, 0xFFFFFFFF, "sans-serif-medium");
-        dt.setText("Varsayılan");
+        dt.setText(L("Varsayılan", "Default"));
         dt.setGravity(Gravity.CENTER);
         TextView ds = text(12, 0xB3FFFFFF, "sans-serif");
-        ds.setText("Uygulama önizlemeleri");
+        ds.setText(L("Uygulama önizlemeleri", "App previews"));
         ds.setGravity(Gravity.CENTER);
         def.addView(dt);
         def.addView(ds);
@@ -1086,7 +1087,7 @@ public class MainActivity extends Activity {
                 }
                 if (uris.isEmpty()) {
                     TextView none = text(15, 0xCCFFFFFF, "sans-serif");
-                    none.setText("Fotoğraf klasörlerinde resim bulunamadı.");
+                    none.setText(L("Fotoğraf klasörlerinde resim bulunamadı.", "No pictures found in the photo folders."));
                     o.addView(none, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
                 }
                 grid(o, tiles, 5, dp(118), dp(18));
@@ -1098,7 +1099,7 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
         if (code == 7 && res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) showWallpaperPicker();
-        else if (code == 7) toast("Fotoğraflara erişim izni gerekli");
+        else if (code == 7) toast(L("Fotoğraflara erişim izni gerekli", "Permission to access photos is required"));
     }
 
     static final String[] PHOTO_EXT = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif"};
@@ -1217,7 +1218,7 @@ public class MainActivity extends Activity {
     }
 
     void applyUserWallpaper(final Uri u) {
-        toast("Arka plan ayarlanıyor…");
+        toast(L("Arka plan ayarlanıyor…", "Setting the background…"));
         bg.execute(() -> {
             try {
                 Bitmap src = decodeSampled(u, W);
@@ -1234,7 +1235,7 @@ public class MainActivity extends Activity {
                     select(currentKey, true);
                 });
             } catch (Exception e) {
-                ui.post(() -> toast("Fotoğraf açılamadı"));
+                ui.post(() -> toast(L("Fotoğraf açılamadı", "Could not open the photo")));
             }
         });
     }
@@ -1261,14 +1262,14 @@ public class MainActivity extends Activity {
     void updateClock() {
         if (clockSmall == null) return;
         Date now = new Date();
-        String hm = new SimpleDateFormat("HH:mm", TR).format(now);
+        String hm = new SimpleDateFormat("HH:mm", Lang.locale()).format(now);
         clockSmall.setText(hm);
         bigClock.setText(hm);
-        dateSmall.setText(new SimpleDateFormat("EEE d MMM", TR).format(now));
+        dateSmall.setText(new SimpleDateFormat("EEE d MMM", Lang.locale()).format(now));
         int h = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
-        String greet = h >= 5 && h < 12 ? "Günaydın" : h >= 12 && h < 18 ? "İyi günler"
-                : h >= 18 && h < 22 ? "İyi akşamlar" : "İyi geceler";
-        bigDate.setText(new SimpleDateFormat("d MMMM EEEE", TR).format(now) + "   ·   " + greet);
+        String greet = h >= 5 && h < 12 ? L("Günaydın", "Good morning") : h >= 12 && h < 18 ? L("İyi günler", "Good afternoon")
+                : h >= 18 && h < 22 ? L("İyi akşamlar", "Good evening") : L("İyi geceler", "Good night");
+        bigDate.setText(new SimpleDateFormat(L("d MMMM EEEE", "EEEE, d MMMM"), Lang.locale()).format(now) + "   ·   " + greet);
     }
 
     // ================================================================== yardımcılar
